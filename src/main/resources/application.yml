@@ -1,0 +1,39 @@
+# ============================================================
+# アプリケーションの設定ファイル
+# Spring Boot は起動時にこのファイルを自動で読み込む
+# ============================================================
+
+server:
+  port: 8080                     # 起動するポート番号
+
+spring:
+  application:
+    name: spring-boot-study
+
+  # --- データベース（H2 インメモリ。アプリを止めるとデータは消える） ---
+  datasource:
+    url: jdbc:h2:mem:studydb
+    username: sa
+    password:
+
+  # http://localhost:8080/h2-console でブラウザから DB の中身を見られる
+  # （JDBC URL に jdbc:h2:mem:studydb を入力して Connect）
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop      # 起動時にエンティティからテーブルを作り、終了時に削除
+    show-sql: true               # 実行された SQL をログに出す（学習に便利）
+    open-in-view: false          # DB アクセスは Service 層で完結させる推奨設定
+
+# --- 独自の設定値（AppProperties クラスで受け取る） ---
+app:
+  greeting: こんにちは
+  heartbeat-interval-ms: 60000   # 定期実行の間隔（ミリ秒）= 1 分
+
+# --- ログレベル ---
+logging:
+  level:
+    com.example.demo: DEBUG      # 自分のパッケージは詳しめに出す

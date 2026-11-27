@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- xmlns:th を宣言すると th:〇〇 属性（Thymeleaf の機能）が使える -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo 一覧</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; }
+        li { display: flex; gap: .5rem; align-items: center; margin: .3rem 0; }
+        .done { text-decoration: line-through; color: gray; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+<h1>Todo 一覧</h1>
+
+<!-- 登録フォーム: th:action で URL を指定（@{...} はアプリのパスを付けてくれる） -->
+<form th:action="@{/todos}" method="post">
+    <input type="text" name="title" placeholder="やること" required>
+    <button type="submit">追加</button>
+</form>
+
+<ul>
+    <!-- th:each = 繰り返し。Controller で Model に入れた todos を 1 件ずつ todo に入れる -->
+    <li th:each="todo : ${todos}">
+        <!-- th:text = 中身の文字列を置き換え（HTML エスケープも自動で行う） -->
+        <!-- th:classappend = 条件に応じて class を追加 -->
+        <span th:text="${todo.title}" th:classappend="${todo.done} ? 'done'">タイトル</span>
+
+        <form th:action="@{/todos/{id}/toggle(id=${todo.id})}" method="post">
+            <button type="submit" th:text="${todo.done} ? '戻す' : '完了'">完了</button>
+        </form>
+        <form th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post">
+            <button type="submit">削除</button>
+        </form>
+    </li>
+</ul>
+
+<!-- th:if = 条件が true のときだけ表示 -->
+<p th:if="${todos.isEmpty()}">Todo はありません</p>
+</body>
+</html>
